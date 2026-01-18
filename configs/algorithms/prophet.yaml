@@ -1,0 +1,27 @@
+model_params:
+  output_size: [30] #输出长度
+  freq: D  # D日  m月
+  changepoint_prior_scale: 0.1 #控制趋势变化的灵活性（默认 0.05）。值越大，趋势变化越敏感（可能过拟合）调整建议：根据数据噪声调整，噪声大时降低此值。
+  changepoint_range: 0.8  # 限制变点范围（如 0.8）会让模型在预测未来时，延续最近的趋势，避免因末尾数据波动导致预测不稳定。默认值：0.8（即前 80% 的数据用于检测变点）。
+  seasonality_mode: additive   # additive\multiplicative  季节性模式（加法或乘法）'additive'（默认）：季节性波动幅度固定。 'multiplicative'：季节性波动幅度随趋势变化。
+  yearly_seasonality: True #年度周期
+  weekly_seasonality : True #每周周期
+  daily_seasonality: False #每日周期
+  seasonality_prior_scale: 10 # 控制季节性强度（默认 10.0）。值越大，季节性效应越强。 若季节性不明显，降低此值（如 1.0）。
+
+training_params:
+  url: http://192.168.2.200:6002/api/v1/gasPredict/propt  #prophet服务端应用接口地址
+
+
+data_params:
+  augmentation:
+  test_ratio: 0.1 # 这个和nn不同
+  val_ratio: 0.1
+  hist_len: 400     # 使用n天历史数据
+  pred_len: 30     # 预测n天
+  data_num: 30
+  features:
+    - "actDayCivilUsedAvg"
+  # 确认target维度是否为单变量
+  target:
+    - "actDayCivilUsedAvg"  # 确保此处是单变量

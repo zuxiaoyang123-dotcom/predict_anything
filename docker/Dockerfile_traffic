@@ -1,0 +1,18 @@
+# 基础镜像
+FROM python:3.10
+
+# 设置工作目录
+WORKDIR /app
+
+# 复制依赖文件并安装
+COPY requirements_traffic.txt requirements_traffic.txt
+RUN pip install  -r requirements_traffic.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+# 复制项目全部代码
+COPY gasvolume_predic gasvolume_predic
+
+# 默认暴露FastAPI端口
+EXPOSE 6031
+WORKDIR /app/gasvolume_predic/api/routers
+# 容器启动入口
+CMD ["uvicorn", "traffic_analys:router", "--host", "0.0.0.0", "--port", "6031"]

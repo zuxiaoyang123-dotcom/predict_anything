@@ -1,0 +1,22 @@
+data_params:
+  augmentation: null
+  data_num: 30
+  features:
+  - actDayCivilUsedAvg
+  hist_len: 400
+  pred_len: 30
+  target:
+  - actDayCivilUsedAvg
+  test_ratio: 0.1
+  val_ratio: 0.1
+model_params:
+  changepoint_prior_scale: 0.1
+  changepoint_range: 0.8
+  daily_seasonality: false
+  output_size: 30
+  seasonality_mode: additive
+  seasonality_prior_scale: 10
+  weekly_seasonality: true
+  yearly_seasonality: true
+training_params:
+  url: http://192.168.2.200:6002/api/v1/gasPredict/propt

@@ -1,0 +1,45 @@
+data_params:
+  add_other_area: false
+  augmentation:
+  - null
+  features:
+  - actDayCivilUsedAvg
+  - dayCivilUsedAvg
+  - month_sin
+  - month_cos
+  - dayofyear_sin
+  - dayofyear_cos
+  - lunar_date
+  - tempAvg
+  - tempHigh
+  - tempLow
+  hist_len: 60
+  pred_len: 30
+  target:
+  - actDayCivilUsedAvg
+  test_ratio: 0.05
+  val_ratio: 0.1
+model_params:
+  d_layers:
+  - 2
+  d_model:
+  - 256
+  dec_in:
+  - 10
+  dropout:
+  - 0.05
+  e_layers:
+  - 4
+  enc_in:
+  - 10
+  n_heads:
+  - 4
+  output_size:
+  - 30
+  pred_len:
+  - 30
+training_params:
+  batch_size: 64
+  epochs: 2
+  learning_rate: 0.001
+  patience_counter: 20

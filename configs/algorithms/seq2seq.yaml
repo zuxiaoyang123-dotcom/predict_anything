@@ -1,0 +1,82 @@
+#model_params:
+#  input_size: [42]      # 对应特征数量（不能为多个）
+#  output_size: [30]      # 预测n天
+#  hidden_size: [128,256,512] #隐藏层神经元个数 256效果最好
+#  num_layers: [1,2,4] #多头机制，头的个数
+#  dropout: [0.1,0.2] #不工作神经元比例
+#
+#training_params:
+#  batch_size: 64
+#  epochs: 80
+#  learning_rate: 0.001
+#  patience_counter: 20
+
+model_params:
+  input_size: [42]      # 对应特征数量（不能为多个）
+  output_size: [30]      # 预测n天
+  hidden_size: [256] #隐藏层神经元个数 256效果最好
+  num_layers: [1] #多头机制，头的个数
+  dropout: [0.1] #不工作神经元比例
+
+training_params:
+  batch_size: 64
+  epochs: 2
+  learning_rate: 0.001
+  patience_counter: 20
+
+
+data_params:
+  add_other_area: false
+  augmentation:
+    -
+  test_ratio: 0.05
+  val_ratio: 0.1
+  hist_len: 60     # 使用n天历史数据
+  pred_len: 30      # 预测n天,注意，这个和output_size一致
+  features:
+    - actDayCivilUsedAvg
+    - dayCivilUsedAvg
+    - tempAvg
+    - tempHigh
+    - tempLow
+    - heating_label_1
+    - holiday_中秋节
+    - holiday_元旦
+    - holiday_劳动节
+    - holiday_国庆节
+    - holiday_春节
+    - holiday_清明
+    - holiday_端午
+    - holiday_补班
+    - holiday_非节日
+    - weather_晴
+    - weather_阴
+    - weather_雨
+    - weather_雪
+    - weather_雾
+    - week_of_year
+    - season
+    - is_weekend
+    - month_sin
+    - month_cos
+    - dayofyear_sin
+    - dayofyear_cos
+    - temp_segment
+    - consecutive_cold
+    - lag_1
+    - rolling_mean_3d
+    - hdd
+    - hdd_lag_1
+    - hdd_7d_sum
+    - hdd_change
+    - effective_hdd
+    - hdd_dayofyear_sin_120
+    - hdd_is_weekend
+    - hdd_week_of_year
+    - hdd_inter_lag_1
+    - hdd_consecutive_cold
+    - hdd_tempLow
+
+
+  target:
+    - actDayCivilUsedAvg

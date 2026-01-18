@@ -1,0 +1,52 @@
+time_features:
+  - "week_sin"
+  - "week_cos"
+  - "lunar_date"
+  - "lunar_month_sin"
+  - "lunar_month_cos"
+  - "lunar_day_sin"
+  - "lunar_day_cos"
+  - "month_sin"
+  - "month_cos"
+  - "dayofyear_sin"
+  - "dayofyear_cos"
+  - "dayofyear_sin_120"
+  - "dayofyear_cos_120"
+  - "week_of_year"
+  - "season"
+  - "is_weekend"
+  - "day_of_year"
+  - "week_of_year"
+  - "quarter"
+
+
+#today: "20250301"  # 新增今日日期配置
+today: "20250701"  # 新增今日日期配置
+#today: "19700101"  # 最新数据为昨天数据
+pre_today: "20250820"
+#pre_today: "19700101"
+
+dist_heating_seasons: true
+
+target_feature_list:  # 新增目标特征配置
+  - "dayCivilUsedAvg"
+TARGET_DAYS : 30  # 新增预测天数配置
+SOURSE_DAYS : 60  # 新增历史天数配置
+load_columns:
+  - "time"
+  - "weather"
+  - "holiday"
+  - "tempHigh"
+  - "tempLow"
+  - "tempAvg"
+  - "civiInstalNum"
+  - "civiGasCump"
+  - "usedActualNum"
+  - "actDayCivilUsedAvg"
+
+
+
+
+
+target:
+    - "dayCivilUsedAvg"

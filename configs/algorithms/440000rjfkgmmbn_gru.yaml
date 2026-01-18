@@ -1,0 +1,35 @@
+data_params:
+  augmentation: null
+  features:
+  - dayCivilUsedAvg
+  - month_sin
+  - month_cos
+  - dayofyear_sin
+  - dayofyear_cos
+  - tempAvg
+  - tempHigh
+  - tempLow
+  hist_len: 60
+  pred_len: 30
+  target:
+  - dayCivilUsedAvg
+  test_ratio: 0.05
+  val_ratio: 0.1
+model_params:
+  bidirectional:
+  - false
+  hidden_size:
+  - 512
+  input_size:
+  - 8
+  num_heads:
+  - 1
+  num_layers:
+  - 1
+  output_size:
+  - 30
+training_params:
+  batch_size: 64
+  epochs: 1
+  learning_rate: 0.001
+  patience_counter: 50

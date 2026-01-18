@@ -1,0 +1,67 @@
+#model_params:
+#  input_size: [24] #特征数,对应模型enc_in，dec_in
+#  output_size: [30] #输出长度
+#  seq_len: [60]
+#  d_model: [128,256]  #神经元个数
+#  n_heads: [1,2]  # 多头机制，几个头
+#  e_layers: [1,2] #编码层层数
+#  d_layers: [1,2] #解码层层数
+#  d_ff: [128,256]
+#  moving_avg: [7,14]
+#  dropout: [0.05,0.15]  #不工作的神经元比例
+
+model_params:
+  input_size: [24] #特征数,对应模型enc_in，dec_in
+  output_size: [30] #输出长度
+  seq_len: [60]
+  d_model: [128]  #神经元个数
+  n_heads: [1]  # 多头机制，几个头
+  e_layers: [1] #编码层层数
+  d_layers: [1] #解码层层数
+  d_ff: [128]
+  moving_avg: [7]
+  dropout: [0.05]  #不工作的神经元比例
+
+training_params:
+  batch_size: 64
+  epochs: 20
+  learning_rate: 0.001
+  patience_counter: 20
+
+
+data_params:
+  add_other_area: true
+  augmentation:
+    -
+  test_ratio: 0.05
+  val_ratio: 0.1
+  hist_len: 60     # 使用n天历史数据
+  pred_len: 30      # 预测n天,注意，这个和output_size一致
+  features:
+    - actDayCivilUsedAvg
+    - month_sin
+    - month_cos
+    - dayofyear_sin
+    - dayofyear_cos
+    - tempAvg
+    - tempHigh
+    - tempLow
+    - tempAvg_lag_1
+    - temp_segment
+    - consecutive_cold
+    - hdd
+    - hdd_lag_1
+    - hdd_7d_sum
+    - hdd_change
+    - effective_hdd
+    - week_of_year
+    - season
+    - is_weekend
+    - hdd_dayofyear_sin_120
+    - hdd_is_weekend
+    - hdd_week_of_year
+    - hdd_consecutive_cold
+    - hdd_tempLow
+
+  target:
+    - actDayCivilUsedAvg
